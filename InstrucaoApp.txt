@@ -1,0 +1,413 @@
+# Controle Financeiro — Aplicativo Web Financeiro Mobile First
+
+## Objetivo do Projeto
+
+Desenvolver um aplicativo web financeiro chamado **Controle Financeiro**, focado em uso mobile, com interface moderna e intuitiva semelhante a aplicativos de bancos digitais e fintechs.
+
+O sistema deve permitir que múltiplos usuários realizem controle completo das finanças pessoais, incluindo:
+
+* despesas
+* receitas
+* salário
+* metas financeiras
+* planejamento financeiro 50/30/20
+* gráficos e relatórios
+
+---
+
+# Tecnologias Obrigatórias
+
+## Backend
+
+* PHP 8+
+
+## Banco de Dados
+
+* MySQL
+* Compatível com Hostinger
+
+## Frontend
+
+* HTML5
+* CSS3
+* JavaScript
+* Bootstrap 5 ou TailwindCSS
+
+## Bibliotecas
+
+* Chart.js para gráficos
+* Font Awesome ou Lucide Icons
+
+---
+
+# Hospedagem
+
+O sistema será publicado na Hostinger.
+
+Portanto:
+
+* utilizar estrutura compatível com hospedagem compartilhada
+* não depender de Docker
+* não depender de Node.js em produção
+* utilizar apenas PHP + MySQL
+
+---
+
+# Vendor / PHPMailer
+
+IMPORTANTE:
+
+NÃO criar a pasta `vendor`.
+
+NÃO instalar dependências automaticamente.
+
+Eu mesmo vou subir manualmente:
+
+* pasta `vendor`
+* `autoload.php`
+* biblioteca `PHPMailer`
+
+O sistema apenas deve considerar que o autoload já existirá posteriormente.
+
+---
+
+# Estrutura do Banco
+
+Criar um arquivo específico para instalação do banco de dados.
+
+Exemplo:
+
+* `install.php`
+  ou
+* `create_tables.php`
+
+Esse arquivo deverá:
+
+* criar automaticamente todas as tabelas necessárias
+* criar relacionamentos
+* criar índices
+* validar se as tabelas já existem
+* funcionar em MySQL
+
+---
+
+# Estrutura Multiusuário
+
+O sistema deve permitir múltiplas contas independentes.
+
+Cada usuário deve visualizar apenas:
+
+* suas despesas
+* suas receitas
+* seus objetivos
+* seus relatórios
+
+---
+
+# Login e Autenticação
+
+## Login
+
+O login será:
+
+* email
+* senha
+
+## Funcionalidades
+
+* cadastro de usuário
+* login
+* logout
+* recuperar senha
+* redefinir senha
+* lembrar sessão
+* opção de visualizar/ocultar senha no input
+
+## Segurança
+
+* utilizar `password_hash`
+* utilizar `password_verify`
+* sessões seguras
+* proteção CSRF
+* prepared statements PDO
+
+---
+
+# Experiência Mobile First
+
+O sistema será usado praticamente apenas no celular.
+
+Toda interface deve ser pensada primeiro para mobile.
+
+---
+
+# Layout e UX
+
+## Navegação Principal
+
+Utilizar menu inferior fixo com tabs e ícones:
+
+* Dashboard
+* Despesas
+* Receitas
+* Objetivos
+* 50/30/20
+* Perfil
+
+## Design
+
+O design deve ser:
+
+* moderno
+* minimalista
+* semelhante a aplicativos mobile
+* altamente responsivo
+* intuitivo
+* rápido
+
+## Componentes Visuais
+
+Utilizar:
+
+* cards
+* botões grandes
+* ícones
+* floating action button
+* animações suaves
+* gráficos modernos
+* inputs mobile friendly
+
+## Tema
+
+Adicionar:
+
+* modo claro
+* modo escuro
+
+---
+
+# Dashboard Principal
+
+A tela inicial deve conter:
+
+* saldo atual
+* receitas do mês
+* despesas do mês
+* valor economizado
+* percentual economizado
+* resumo financeiro
+* últimas movimentações
+* gráficos financeiros
+* evolução mensal
+
+---
+
+# Controle de Despesas
+
+## Cadastro de Despesas
+
+Campos:
+
+* valor
+* categoria
+* descrição
+* data
+* observações
+* forma de pagamento
+
+## Categorias
+
+Usuário pode:
+
+* criar categorias
+* editar categorias
+* excluir categorias
+* escolher ícones
+* escolher cores
+
+## Funcionalidades
+
+* filtros
+* pesquisa
+* ordenação
+* histórico
+* resumo mensal
+* resumo semanal
+
+---
+
+# Controle de Receitas
+
+## Cadastro de Receitas
+
+Permitir:
+
+* salário
+* renda extra
+* freelances
+* investimentos
+* outras receitas
+
+## Campos
+
+* valor
+* categoria
+* descrição
+* data
+* recorrente
+
+## Receita Recorrente
+
+Permitir receitas mensais automáticas.
+
+---
+
+# Objetivos Financeiros
+
+## Sistema de Metas
+
+Usuário poderá criar metas como:
+
+* viagem
+* moto
+* carro
+* reserva de emergência
+* celular
+* imóvel
+
+## Campos
+
+* nome
+* descrição
+* valor alvo
+* valor guardado
+* prazo
+* ícone
+
+## Recursos
+
+* barra de progresso
+* percentual concluído
+* valor restante
+* cálculo automático mensal
+* histórico de depósitos
+
+---
+
+# Planejamento Financeiro 50/30/20
+
+Implementar método financeiro:
+
+* 50% necessidades
+* 30% desejos
+* 20% investimentos/poupança
+
+## Recursos
+
+* cálculo automático
+* gráficos
+* indicadores
+* alertas
+* recomendações financeiras
+
+## Classificação
+
+Categorias podem ser vinculadas em:
+
+* necessidades
+* desejos
+* investimentos
+
+## Indicadores Visuais
+
+* verde
+* amarelo
+* vermelho
+
+---
+
+# Relatórios e Gráficos
+
+## Relatórios
+
+* gastos por categoria
+* evolução financeira
+* receitas x despesas
+* economia mensal
+* comparativos
+
+## Gráficos
+
+* pizza
+* barras
+* linha
+
+## Exportação
+
+Permitir:
+
+* PDF
+* Excel
+* CSV
+
+---
+
+# Perfil do Usuário
+
+## Configurações
+
+* alterar nome
+* alterar email
+* alterar senha
+* alterar foto
+* alternar tema claro/escuro
+
+---
+
+# Performance
+
+O sistema deve:
+
+* carregar rápido
+* funcionar bem no celular
+* ser leve
+* minimizar requisições
+
+---
+
+# Estrutura Técnica Recomendada
+
+## Backend
+
+Organização MVC:
+
+* controllers
+* models
+* views
+
+## Banco
+
+Estrutura organizada:
+
+* foreign keys
+* índices
+* relacionamentos
+
+---
+
+# Segurança
+
+Implementar:
+
+* proteção SQL Injection
+* prepared statements
+* sanitização
+* validação de dados
+* proteção CSRF
+* sessões seguras
+
+---
+
+# Objetivo Final
+
+Criar um aplicativo financeiro moderno, simples e confortável para uso no celular, permitindo controle financeiro completo de forma prática e intuitiva, com aparência semelhante a aplicativos profissionais de fintechs e bancos digitais.
